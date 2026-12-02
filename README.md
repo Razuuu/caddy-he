@@ -7,28 +7,6 @@ Caddy DNS Module - Hurricane Electric
 3. Click on *Generate a key* and copy that "API-KEY"
 4. Paste that button to .env -> HE_API_KEY=<YOUR_API_KEY>
 
-Example `compose.yml` file:
-
-```bash
-services:
-  caddy:
-    build: https://github.com/Razuuu/caddy-he.git
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./conf:/etc/caddy
-      - ./site:/srv
-      - caddy_data:/data
-      - caddy_config:/config
-
-volumes:
-  caddy_data:
-  caddy_config:
-```
-
 Example `Caddyfile` files (from [here](https://github.com/caddy-dns/he/blob/main/README.md)):
 
 ```json

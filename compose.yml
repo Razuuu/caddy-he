@@ -1,0 +1,18 @@
+services:
+  caddy:
+    image: ghcr.io/razuuu/caddy-he:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./conf:/etc/caddy
+      - ./site:/srv
+      - caddy_data:/data
+      - caddy_config:/config
+    env_file: .env
+
+volumes:
+  caddy_data:
+  caddy_config:
